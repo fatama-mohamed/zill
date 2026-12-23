@@ -781,17 +781,17 @@ body{overflow-x:clip}
 .hero.v5 .hero-veil{background:linear-gradient(180deg,rgba(5,8,15,.5) 0%,rgba(5,8,15,0) 14%,transparent 62%,rgba(5,8,15,.6) 82%,var(--bg) 93%)}
 .hero.v5 .hero-veil::after{display:none}
 
-.hero.v5 .hero-slide{position:absolute;top:372px;left:calc(50% + 10px);width:97%;margin:0;opacity:0;
+.hero.v5 .hero-slide{position:absolute;top:372px;left:calc(50% + 2px);width:97%;margin:0;opacity:0;
   transform:translate(-50%,-50%);will-change:transform,opacity;mix-blend-mode:lighten}
 .hero.v5 .hero-slide img{display:block;width:100%;height:auto;max-width:none}
 .hero.v5 .car-2{width:97%}
-.hero.v5 .car-matte{filter:brightness(1.02) saturate(.42) contrast(1.02)}
+.hero.v5 .car-matte{filter:brightness(1.0) saturate(.32) contrast(1.0)}
 .hero.v5 .car-gloss-wrap{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.hero.v5 .car-gloss{filter:brightness(1.36) contrast(1.42) saturate(1.12)}
+.hero.v5 .car-gloss{filter:brightness(1.28) contrast(1.20) saturate(.50)}
 /* car 2 has red tail lights: rotate hue so the only accent stays blue */
-.hero.v5 .car-2 .car-gloss{filter:brightness(1.32) contrast(1.4) saturate(.05)}
-.hero.v5 .car-2 .car-matte{filter:brightness(1.0) saturate(.08) contrast(1.02)}
-.hero.v5 .car-sweep{position:absolute;top:27%;height:50%;width:6px;pointer-events:none;opacity:0;
+.hero.v5 .car-2 .car-gloss{filter:brightness(1.14) contrast(1.12) saturate(.05)}
+.hero.v5 .car-2 .car-matte{filter:brightness(1.0) saturate(.06) contrast(1.0)}
+.hero.v5 .car-sweep{position:absolute;top:27%;height:50%;width:7px;pointer-events:none;opacity:0;
   background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 26%,#fff 50%,rgba(255,255,255,.45) 74%,rgba(255,255,255,0) 100%);
   filter:blur(.7px);mix-blend-mode:screen;box-shadow:0 0 20px 2px rgba(140,195,255,.55)}
 
@@ -875,14 +875,28 @@ body{overflow-x:clip}
 .hl-btn:active::after{opacity:1!important;animation:none!important}
 .hl-btn:focus-visible{outline:2px solid rgba(95,180,255,.85);outline-offset:4px}
 
-/* hero: lift the ground behind the car so the black car separates from the page */
-.hero.v5 .hero-lift{position:absolute;left:0;right:0;top:242px;height:258px;pointer-events:none;z-index:1;
+/* hero: studio pool behind the car (drawn inside the stage so the
+   screen-blended car composites over it instead of being washed by it) */
+.hero.v5 .hero-pool{position:absolute;inset:0;z-index:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(0,0,0,.30) 30%,rgba(0,0,0,.85) 40%,#000 50%,#000 72%,rgba(0,0,0,.55) 82%,rgba(0,0,0,0) 93%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(0,0,0,.30) 30%,rgba(0,0,0,.85) 40%,#000 50%,#000 72%,rgba(0,0,0,.55) 82%,rgba(0,0,0,0) 93%);
   background:
-    radial-gradient(58% 74% at 50% 52%,rgba(152,170,202,.20) 0%,rgba(118,138,172,.085) 44%,rgba(90,110,145,.025) 68%,rgba(0,0,0,0) 82%),
-    radial-gradient(64% 26% at 50% 90%,rgba(190,205,230,.11) 0%,rgba(120,140,175,.035) 48%,rgba(0,0,0,0) 80%)}
+  /* light on the floor: wide and flat, centred on the contact line */
+  radial-gradient(98% 17% at 50% 64.5%,rgba(64,78,100,.98) 0%,rgba(54,66,86,.82) 24%,rgba(42,52,68,.58) 44%,rgba(28,36,48,.34) 62%,rgba(16,21,29,.15) 78%,rgba(7,10,15,.03) 90%,rgba(5,8,15,0) 98%),
+  /* brighter core right under the body */
+  radial-gradient(54% 8% at 50% 63.6%,rgba(86,100,124,.60) 0%,rgba(58,70,88,.34) 46%,rgba(20,26,34,.09) 78%,rgba(5,8,15,0) 96%),
+  /* wide spill so the floor light has no edge */
+  radial-gradient(120% 26% at 50% 66%,rgba(30,39,52,.45) 0%,rgba(18,24,33,.20) 56%,rgba(5,8,15,0) 88%),
+  /* very soft haze behind the body so the roofline has air behind it */
+  radial-gradient(58% 17% at 50% 55%,rgba(34,43,55,.34) 0%,rgba(20,26,34,.16) 50%,rgba(5,8,15,0) 88%)}
+.hero.v5 .hero-pool::before{content:"";position:absolute;left:6%;right:6%;top:63.4%;height:9%;
+  background:radial-gradient(50% 100% at 50% 0%,rgba(0,0,0,.92) 0%,rgba(0,0,0,.5) 44%,rgba(0,0,0,0) 82%);filter:blur(6px)}
+.hero.v5 .hero-pool::after{content:"";position:absolute;left:12%;right:12%;top:63.2%;height:2px;
+  background:linear-gradient(90deg,rgba(120,146,186,0) 0%,rgba(140,166,204,.20) 20%,rgba(186,204,232,.52) 50%,rgba(140,166,204,.20) 80%,rgba(120,146,186,0) 100%);
+  filter:blur(1.6px)}
+.hero.v5 .hero-slide{z-index:1}
 .hero.v5 .car-matte,.hero.v5 .car-gloss{mix-blend-mode:screen}
-.hero.v5 .hero-lift::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:20%;
-  background:radial-gradient(50% 100% at 50% 50%,rgba(0,0,0,.62) 0%,rgba(0,0,0,.24) 48%,rgba(0,0,0,0) 80%);filter:blur(7px)}
+.hero.v5 .hero-lift{display:none}
 
 /* card motion */
 @keyframes zkb{from{scale:1}to{scale:1.05}}
@@ -978,14 +992,10 @@ body{overflow-x:clip}
   <section class="hero v5" id="home">
     <div class="hero-media">
       <div class="hero-stage">
+        <div class="hero-pool" aria-hidden="true"></div>
       <figure class="hero-slide car-1">
-        <img class="car-matte" src="car1c.jpg" alt="عربية فاخرة سودا في استوديو غامق">
-        <div class="car-gloss-wrap"><img class="car-gloss" src="car1c.jpg" alt=""></div>
-        <span class="car-sweep" aria-hidden="true"></span>
-      </figure>
-      <figure class="hero-slide car-2">
-        <img class="car-matte" src="car2c.jpg" alt="عربية سودا من الخلف في استوديو غامق">
-        <div class="car-gloss-wrap"><img class="car-gloss" src="car2c.jpg" alt=""></div>
+        <img class="car-matte" src="car1L.jpg" alt="عربية فاخرة سودا في استوديو غامق">
+        <div class="car-gloss-wrap"><img class="car-gloss" src="car1L.jpg" alt=""></div>
         <span class="car-sweep" aria-hidden="true"></span>
       </figure>
       </div>
@@ -1546,7 +1556,7 @@ body{overflow-x:clip}
 
 <script>
 (function(){
-  var CYCLE=2600, N=2, TOTAL=CYCLE*N;
+  var CYCLE=3600, N=1, TOTAL=CYCLE*N;
   var slides=[].slice.call(document.querySelectorAll('.hero-slide'));
   var capI=[].slice.call(document.querySelectorAll('.vf-cap-i'));
   var CAP=2400;

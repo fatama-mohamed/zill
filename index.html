@@ -843,6 +843,7 @@ body{overflow-x:clip}
 .hero-track{position:relative}
 .scene{position:relative;z-index:6;height:92svh;pointer-events:none}
 .sc-fixed{position:fixed;left:0;right:0;top:112px;z-index:7;pointer-events:none}
+.sc-fixed::before{content:'';position:absolute;left:-24px;right:-24px;top:-112px;height:300px;background:linear-gradient(180deg,rgba(3,6,13,.95) 0%,rgba(3,6,13,.86) 52%,rgba(3,6,13,0) 100%);pointer-events:none;z-index:-1}
 .sc-item{position:absolute;left:0;right:0;top:0;padding:0 24px;max-width:340px;opacity:0;transition:opacity .3s linear}
 .sc-item.on{opacity:1}
 .sc-item h2{margin:0 0 10px;font-family:'Tajawal',sans-serif;font-weight:900;font-size:clamp(24px,6.6vw,31px);line-height:1.14;color:#fff}

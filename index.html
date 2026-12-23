@@ -776,7 +776,8 @@ body{overflow-x:clip}
 .nav-inner{justify-content:space-between}
 .burger{margin-left:0;margin-right:0;order:2}
 
-.hero.v5{justify-content:flex-start;padding:0;min-height:100vh;min-height:100svh;background:linear-gradient(180deg,#080f1e 0%,#03060d 42%,#000 100%);overflow:hidden}
+.hero-track{position:relative;height:210svh}
+.hero.v5{position:sticky;top:0;height:100svh;min-height:100vh;min-height:100svh;background:linear-gradient(180deg,#080f1e 0%,#03060d 42%,#000 100%);overflow:hidden}
 .hero.v5 .hero-media{background:transparent}
 .hero.v5 .hero-stage{inset:0;background:var(--bg)}
 .hero.v5 .hero-stage::before{content:none}
@@ -822,6 +823,8 @@ body{overflow-x:clip}
   filter:blur(.7px);mix-blend-mode:screen;box-shadow:0 0 20px 2px rgba(140,195,255,.55)}
 
 .hero.v5 .vf-type{position:absolute;left:0;right:0;top:86px;padding:0 24px;z-index:4;max-width:none}
+.hero.v5 .hero-swap{position:absolute;left:0;right:0;top:96px;padding:0 24px;z-index:5;opacity:0;pointer-events:none}
+.hero.v5 .hero-swap span{display:block;font-family:'Tajawal',sans-serif;font-weight:900;font-size:clamp(25px,6.9vw,33px);line-height:1.16;color:#fff;text-align:right}
 .hero.v5 h1{font-size:34px;line-height:1.06;font-weight:900;letter-spacing:0}
 .hero.v5 h1 span{opacity:1!important;transform:none!important;animation:none!important}
 .hero.v5 h1 .blue{color:var(--blue)}
@@ -1001,7 +1004,7 @@ body{overflow-x:clip}
 </div>
 
 <main>
-  <section class="hero v5" id="home">
+  <div class="hero-track"><section class="hero v5" id="home">
     <div class="hero-media">
       <div class="hero-stage"></div>
       <div class="hero-glow" aria-hidden="true"></div>
@@ -1016,6 +1019,8 @@ body{overflow-x:clip}
       <p class="hero-sub">من حماية الدهان والعزل الحراري، للنانو سيراميك والتلميع — كل تفصيلة في عربيتك ليها عناية خاصة.</p>
     </div>
 
+    <div class="hero-swap" aria-hidden="true"><span>عربيتك تستاهل عناية مختلفة</span></div>
+
     <div class="hero-lift"></div>
 
     <div class="vf-bar">
@@ -1023,7 +1028,7 @@ body{overflow-x:clip}
       <a class="btn pill pill-outline" href="#services">اكتشف خدماتنا</a>
     </div>
     <div class="container hero-foot"><div class="scroll-cue"><span class="mouse"></span><span>انزل</span></div></div>
-  </section>
+  </section></div>
 
   <section class="pad" id="ppf">
     <div class="container">

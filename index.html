@@ -777,8 +777,12 @@ body{overflow-x:clip}
 .burger{margin-left:0;margin-right:0;order:2}
 
 .hero-track{position:relative}
-.scene{position:relative;z-index:6;height:100svh;pointer-events:none}
-.scene .sc-inner{position:absolute;left:0;right:0;top:112px;padding:0 24px;max-width:340px;opacity:0;will-change:opacity}
+.scene{position:relative;z-index:6;height:150svh;pointer-events:none}
+.sc-fixed{position:fixed;left:0;right:0;top:112px;z-index:7;pointer-events:none}
+.sc-item{position:absolute;left:0;right:0;top:0;padding:0 24px;max-width:340px;opacity:0;transition:opacity .3s linear}
+.sc-item.on{opacity:1}
+.sc-item h2{margin:0 0 10px;font-family:'Tajawal',sans-serif;font-weight:900;font-size:clamp(24px,6.6vw,31px);line-height:1.14;color:#fff}
+.sc-item p{margin:0;font-size:13px;line-height:1.7;color:#93A3B8}
 .scene h2{margin:0 0 10px;font-family:'Tajawal',sans-serif;font-weight:900;font-size:clamp(24px,6.6vw,31px);line-height:1.14;color:#fff}
 .scene p{margin:0;font-size:13px;line-height:1.7;color:#93A3B8}
 .scene.sc-thermal .sc-inner{top:112px}
@@ -1010,7 +1014,14 @@ body{overflow-x:clip}
 </div>
 
 <main>
-  <div class="hero-track"><section class="hero v5" id="home">
+  <div class="hero-track">
+  <div class="sc-fixed" aria-hidden="true">
+<div class="sc-item" data-scene="ppf"><div ><h2>خلي الخدوش برا حساباتك</h2><p>فيلم حماية شفاف على الدهان، بيستقبل الخدوش والرمي بدل ما الدهان يستقبلها.</p></div></div>
+<div class="sc-item" data-scene="thermal"><div ><h2>راحة أكتر.. وحرارة أقل</h2><p>عزل حراري على الإزاز بيقلل حرارة الكابينة وبيحمي الفرش من الشمس.</p></div></div>
+<div class="sc-item" data-scene="nano"><div ><h2>لمعة تلفت النظر.. وحماية تدوم</h2><p>نانو سيراميك بيمسك اللمعة، والمية بتزحلق عن الدهان بدل ما تثبت عليه.</p></div></div>
+<div class="sc-item" data-scene="polish"><div ><h2>الفرق مش محتاج كلام</h2><p>دهان مطفي جنب دهان متلمع، بنفس العربية وبنفس الإضاءة.</p></div></div>
+  </div>
+  <section class="hero v5" id="home">
     <div class="hero-media">
       <div class="hero-stage"></div>
       <div class="hero-glow" aria-hidden="true"></div>
@@ -1035,12 +1046,10 @@ body{overflow-x:clip}
     </div>
     <div class="container hero-foot"><div class="scroll-cue"><span class="mouse"></span><span>انزل</span></div></div>
   </section>
-  <section class="scene sc-ppf" data-scene="ppf">
-    <div class="sc-inner"><h2>خلي الخدوش برا حساباتك</h2><p>فيلم حماية شفاف على الدهان، بيستقبل الخدوش والرمي بدل ما الدهان يستقبلها.</p></div>
-  </section>
-  <section class="scene sc-thermal" data-scene="thermal">
-    <div class="sc-inner"><h2>راحة أكتر.. وحرارة أقل</h2><p>عزل حراري على الإزاز بيقلل حرارة الكابينة وبيحمي الفرش من الشمس.</p></div>
-  </section>
+  <section class="scene sc-ppf" data-scene="ppf"></section>
+  <section class="scene sc-thermal" data-scene="thermal"></section>
+  <section class="scene sc-nano" data-scene="nano"></section>
+  <section class="scene sc-polish" data-scene="polish"></section>
   </div>
 
   <section class="pad" id="ppf">

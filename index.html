@@ -674,8 +674,8 @@ section{position:relative}
 }
 @media (max-width:440px){
   .svc-grid{grid-template-columns:1fr}
-  .why-grid{grid-template-columns:1fr}
-  .work-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .work-grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .hero h1{font-size:clamp(2rem,9vw,2.6rem)}
 }
 
@@ -772,6 +772,23 @@ body{overflow-x:clip}
 
 </style>
 <style>
+/* ---------- F: services as tight rows ---------- */
+#services .sec-head{margin-bottom:18px}
+.why-card{padding:16px 10px}
+.why-card h3{font-size:13px}
+.work-tile.ph{display:grid;place-items:center;gap:6px;background:#0a0f16;border:1px dashed #1f3a5c;cursor:default}
+.work-tile.ph .ph-ico{color:#2f6fbf;opacity:.8}
+.work-tile.ph .ph-ico svg{width:20px;height:20px}
+.work-tile.ph .ph-txt{font-size:11.5px;line-height:1.5;color:#7b8798;text-align:center;padding:0 8px}
+.work-tile.ph .ph-txt em{display:block;font-style:normal;font-size:10px;color:#4d7bb5;margin-top:2px}
+.sec-note{margin:10px 0 0;font-size:13px;line-height:1.7;color:#8b96a6;max-width:34ch}
+.svc-list{display:grid;gap:10px}
+.svc-row{display:flex;align-items:flex-start;gap:12px;padding:14px 15px;background:#0a0f16;border:1px solid #16202c;border-radius:14px}
+.svc-ico{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:rgba(31,111,235,.12);border:1px solid rgba(31,111,235,.34);color:#6ea8ff}
+.svc-ico svg{width:19px;height:19px}
+.svc-txt h3{margin:0;font-size:15.5px;font-weight:700;line-height:1.3;color:#eef3fa}
+.svc-txt p{margin:4px 0 0;font-size:12.5px;line-height:1.6;color:#8b96a6}
+
 .nav .container{padding:0 24px}
 .nav-inner{justify-content:space-between}
 .burger{margin-left:0;margin-right:0;order:2}
@@ -1072,7 +1089,10 @@ body{overflow-x:clip}
 
   <section class="pad-sm" id="difference">
     <div class="container">
-      <h2 class="sr-only" style="position:absolute;left:-9999px">قبل وبعد فيلم حماية الطلاء</h2>
+      <div class="sec-head reveal">
+        <h2>قبل وبعد<span class="bar"></span></h2>
+        <p class="sec-note">اسحب الخط وشوف الفرق. الصور دي مؤقتة لحد ما تبعتلي صورتين لنفس العربية.</p>
+      </div>
       <div class="ba-wrap reveal" id="baWrap">
         <img src="ba.jpg" alt="دهان لامع بعد الحماية">
         <div class="ba-before" id="baBefore"><img src="ba-before.jpg" alt="دهان فيه خدوش قبل الحماية"></div>
@@ -1098,66 +1118,32 @@ body{overflow-x:clip}
     </div>
   </section>
 
-  <section class="pad" id="services">
+  <section class="pad-sm" id="services">
     <div class="container">
-      <div class="sec-head center reveal">
+      <div class="sec-head reveal">
         <h2>خدماتنا<span class="bar"></span></h2>
+        <p class="sec-note">خمس خدمات، كل واحدة بخطوة واضحة.</p>
       </div>
-      <div class="svc-grid">
-        <article class="svc-card reveal">
-          <div class="svc-media">
-            <img src="svc-ppf.jpg" alt="فنيين بيركبوا فيلم حماية على عربية" loading="lazy">
-            <span class="svc-chip"><svg><use href="#i-shield"/></svg></span>
-          </div>
-          <div class="svc-body">
-            <h3>فيلم حماية الطلاء</h3>
-            <p>حماية تدوم من غير ما تبان.</p>
-            <a class="svc-link" href="#contact">اعرف أكتر <svg width="13" height="13"><use href="#i-arrow"/></svg></a>
-          </div>
+      <div class="svc-list">
+        <article class="svc-row reveal d0">
+          <span class="svc-ico"><svg><use href="#i-shield"/></svg></span>
+          <div class="svc-txt"><h3>فيلم حماية الطلاء</h3><p>فيلم شفاف بيستقبل الخدوش والرمي بدل الدهان.</p></div>
         </article>
-        <article class="svc-card reveal d1">
-          <div class="svc-media">
-            <img src="svc-ceramic.jpg" alt="Water beading on a ceramic coated car" loading="lazy">
-            <span class="svc-chip"><svg><use href="#i-drop"/></svg></span>
-          </div>
-          <div class="svc-body">
-            <h3>نانو سيراميك</h3>
-            <p>لمعان عميق وحماية أقوى.</p>
-            <a class="svc-link" href="#contact">اعرف أكتر <svg width="13" height="13"><use href="#i-arrow"/></svg></a>
-          </div>
+        <article class="svc-row reveal d1">
+          <span class="svc-ico"><svg><use href="#i-drop"/></svg></span>
+          <div class="svc-txt"><h3>نانو سيراميك</h3><p>بيمسك اللمعة، والمية بتزحلق عن الدهان.</p></div>
         </article>
-        <article class="svc-card reveal d2">
-          <div class="svc-media">
-            <img src="svc-thermal.jpg" alt="Thermal insulation film being installed on glass" loading="lazy">
-            <span class="svc-chip"><svg><use href="#i-thermo"/></svg></span>
-          </div>
-          <div class="svc-body">
-            <h3>العزل الحراري</h3>
-            <p>عربية أبرد وراحة أكتر.</p>
-            <a class="svc-link" href="#contact">اعرف أكتر <svg width="13" height="13"><use href="#i-arrow"/></svg></a>
-          </div>
+        <article class="svc-row reveal d2">
+          <span class="svc-ico"><svg><use href="#i-thermo"/></svg></span>
+          <div class="svc-txt"><h3>العزل الحراري</h3><p>إزاز معزول: كابينة أبرد وفرش محمي من الشمس.</p></div>
         </article>
-        <article class="svc-card reveal d3">
-          <div class="svc-media">
-            <img src="svc-wrap.jpg" alt="Vinyl wrap being applied to a car body" loading="lazy">
-            <span class="svc-chip"><svg><use href="#i-layers"/></svg></span>
-          </div>
-          <div class="svc-body">
-            <h3>تغليف العربيات</h3>
-            <p>غيّر شكل عربيتك على ذوقك.</p>
-            <a class="svc-link" href="#contact">اعرف أكتر <svg width="13" height="13"><use href="#i-arrow"/></svg></a>
-          </div>
+        <article class="svc-row reveal d3">
+          <span class="svc-ico"><svg><use href="#i-layers"/></svg></span>
+          <div class="svc-txt"><h3>تغليف العربيات</h3><p>غيّر لون أو خامة عربيتك على ذوقك.</p></div>
         </article>
-        <article class="svc-card reveal d4">
-          <div class="svc-media">
-            <img src="svc-detail.jpg" alt="Polishing a car during a premium detail" loading="lazy">
-            <span class="svc-chip"><svg><use href="#i-brush"/></svg></span>
-          </div>
-          <div class="svc-body">
-            <h3>تلميع فاخر</h3>
-            <p>لمعة المعرض، من برة وجوة.</p>
-            <a class="svc-link" href="#contact">اعرف أكتر <svg width="13" height="13"><use href="#i-arrow"/></svg></a>
-          </div>
+        <article class="svc-row reveal d4">
+          <span class="svc-ico"><svg><use href="#i-brush"/></svg></span>
+          <div class="svc-txt"><h3>تلميع فاخر</h3><p>لمعة المعرض، من برة وجوة.</p></div>
         </article>
       </div>
     </div>
@@ -1238,39 +1224,33 @@ body{overflow-x:clip}
       <div class="work-head">
         <div class="sec-head reveal" style="margin-bottom:0">
           <h2>أعمالنا<span class="bar"></span></h2>
-        </div>
-        <div class="filters reveal" id="filters">
-          <button class="on" data-f="all">الكل</button>
-          <button data-f="ppf">حماية</button>
-          <button data-f="coating">نانو</button>
-          <button data-f="wrapping">تغليف</button>
-          <button data-f="detailing">تلميع</button>
+          <p class="sec-note">الصور تحت مؤقتة. محتاج منك ٣ صور لعربيات شغّلت عليها بنفسك.</p>
         </div>
       </div>
       <div class="work-grid" id="workGrid">
-        <figure class="work-tile reveal" data-cat="ppf" data-full="g1.jpg">
-          <img src="g1.jpg" alt="عربية رياضية بيضا بعد فيلم الحماية" loading="lazy">
-          <figcaption>فيلم على الجسم كله <em>حماية</em></figcaption>
+        <figure class="work-tile ph">
+          <span class="ph-ico"><svg><use href="#i-sparkle"/></svg></span>
+          <span class="ph-txt">صورة عربية بعد فيلم الحماية<em>حماية</em></span>
         </figure>
-        <figure class="work-tile reveal d1" data-cat="coating" data-full="g2.jpg">
-          <img src="g2.jpg" alt="عربية رياضية خضرا بعد النانو سيراميك" loading="lazy">
-          <figcaption>لمعان سيراميك <em>نانو</em></figcaption>
+        <figure class="work-tile ph">
+          <span class="ph-ico"><svg><use href="#i-sparkle"/></svg></span>
+          <span class="ph-txt">صورة عربية بعد النانو<em>نانو</em></span>
         </figure>
-        <figure class="work-tile reveal d2" data-cat="wrapping" data-full="g3.jpg">
-          <img src="g3.jpg" alt="عربية سودا بتغليف ساتان" loading="lazy">
-          <figcaption>تغليف أسود ساتان <em>تغليف</em></figcaption>
+        <figure class="work-tile ph">
+          <span class="ph-ico"><svg><use href="#i-sparkle"/></svg></span>
+          <span class="ph-txt">صورة عربية متغلفة<em>تغليف</em></span>
         </figure>
-        <figure class="work-tile reveal" data-cat="ppf" data-full="g4.jpg">
-          <img src="g4.jpg" alt="عربيتين رياضيتين بحماية للمقدمة" loading="lazy">
-          <figcaption>حماية المقدمة <em>حماية</em></figcaption>
+        <figure class="work-tile ph">
+          <span class="ph-ico"><svg><use href="#i-sparkle"/></svg></span>
+          <span class="ph-txt">صورة مقدمة محمية<em>حماية</em></span>
         </figure>
-        <figure class="work-tile reveal d1" data-cat="coating" data-full="g5.jpg">
-          <img src="g5.jpg" alt="سوبر كار غامقة بلمعان النانو" loading="lazy">
-          <figcaption>نانو ولمعان <em>نانو</em></figcaption>
+        <figure class="work-tile ph">
+          <span class="ph-ico"><svg><use href="#i-sparkle"/></svg></span>
+          <span class="ph-txt">صورة تلميع نهائي<em>تلميع</em></span>
         </figure>
-        <figure class="work-tile reveal d2" data-cat="detailing" data-full="g6.jpg">
-          <img src="g6.jpg" alt="قربة من فانوس ورا ملمّع" loading="lazy">
-          <figcaption>لمسة نهائية <em>تلميع</em></figcaption>
+        <figure class="work-tile ph">
+          <span class="ph-ico"><svg><use href="#i-sparkle"/></svg></span>
+          <span class="ph-txt">صورة لمعان قريب<em>نانو</em></span>
         </figure>
       </div>
     </div>

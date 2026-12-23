@@ -568,15 +568,15 @@ section{position:relative}
 /* ---------- whatsapp float ---------- */
 .wa{
   position:fixed;right:20px;bottom:20px;z-index:90;
-  width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
-  background:#25D366;color:#fff;
-  box-shadow:0 14px 34px -10px rgba(37,211,102,.75);
+  width:auto;height:46px;padding:0 18px 0 16px;border-radius:999px;display:inline-flex;align-items:center;gap:9px;
+  background:rgba(10,16,26,.92);color:#8FD9AE;border:1px solid rgba(143,217,174,.35);
+  box-shadow:0 14px 34px -12px rgba(0,0,0,.9);
   transform:translateY(16px) scale(.9);opacity:0;pointer-events:none;
   transition:transform .45s var(--ease),opacity .45s;
 }
 .wa.show{transform:none;opacity:1;pointer-events:auto}
 .wa:hover{transform:translateY(-3px) scale(1.04)}
-.wa svg{width:27px;height:27px}
+.wa svg{width:20px;height:20px;flex:none}
 
 /* ---------- reveal ---------- */
 .reveal{opacity:0;transform:translateY(42px);transition:opacity .95s var(--ease),transform .95s var(--ease)}
@@ -670,7 +670,7 @@ section{position:relative}
   .ba-tag{padding:7px 11px;font-size:.6rem}
   .foot-grid{grid-template-columns:1fr;gap:24px}
   .foot-bottom{font-size:.68rem}
-  .wa{right:14px;bottom:14px;width:50px;height:50px}
+  .wa{right:14px;bottom:14px;height:42px;padding:0 15px 0 13px}
 }
 @media (max-width:440px){
   .svc-grid{grid-template-columns:1fr}
@@ -776,7 +776,12 @@ body{overflow-x:clip}
 .nav-inner{justify-content:space-between}
 .burger{margin-left:0;margin-right:0;order:2}
 
-.hero-track{position:relative;height:210svh}
+.hero-track{position:relative}
+.scene{position:relative;z-index:6;height:100svh;pointer-events:none}
+.scene .sc-inner{position:sticky;top:calc(100svh - 300px);padding:0 24px;max-width:340px}
+.scene h2{margin:0 0 10px;font-family:'Tajawal',sans-serif;font-weight:900;font-size:clamp(24px,6.6vw,31px);line-height:1.14;color:#fff}
+.scene p{margin:0;font-size:13px;line-height:1.7;color:#93A3B8}
+.scene.sc-thermal .sc-inner{top:calc(100svh - 260px)}
 .hero.v5{position:sticky;top:0;height:100svh;min-height:100vh;min-height:100svh;background:linear-gradient(180deg,#080f1e 0%,#03060d 42%,#000 100%);overflow:hidden}
 .hero.v5 .hero-media{background:transparent}
 .hero.v5 .hero-stage{inset:0;background:var(--bg)}
@@ -784,21 +789,22 @@ body{overflow-x:clip}
 .hero.v5 .vf-type h1{font-size:clamp(25px,6.9vw,33px);line-height:1.16;letter-spacing:0}
 .hero.v5 .vf-type h1 span{display:block}
 .hero.v5 .hero-word{position:absolute;left:0;right:0;top:236px;height:374px;display:flex;align-items:center;justify-content:center;z-index:1;pointer-events:none;direction:ltr;font-family:'Archivo','Tajawal',sans-serif;font-weight:900;font-size:30vw;line-height:1;letter-spacing:-.02em;color:#fff;opacity:.18;user-select:none}
-.hero3d-labels{position:absolute;left:0;top:266px;width:100%;height:374px;pointer-events:none;z-index:3;overflow:hidden}
+.hero3d-labels{position:absolute;left:0;top:248px;width:100%;height:374px;pointer-events:none;z-index:3;overflow:hidden}
 .h3l{position:absolute;left:0;top:0;opacity:0;transition:opacity .12s linear;will-change:transform,opacity}
 .h3l-line{position:absolute;left:0;top:0;width:44px;height:1px;background:rgba(158,198,255,.55);transform-origin:0 50%}
 .h3l-line::before{content:"";position:absolute;left:-2px;top:-1.5px;width:4px;height:4px;border-radius:50%;background:#1E8BFF}
 .h3l-txt{position:absolute;left:50px;top:-9px;font-family:'Tajawal',sans-serif;font-weight:500;font-size:11.5px;line-height:1.2;color:#cfe3ff;white-space:nowrap;letter-spacing:0}
 .h3l.lft .h3l-line{transform:rotate(180deg)}
 .h3l.lft .h3l-txt{left:auto;right:50px;text-align:left}
-.hero.v5 .hero-glow{position:absolute;left:50%;top:266px;transform:translateX(-50%);width:330px;height:340px;z-index:1;pointer-events:none;
+.hero.v5 .hero-glow{position:absolute;left:50%;top:248px;transform:translateX(-50%);width:330px;height:340px;z-index:1;pointer-events:none;
   background:radial-gradient(50% 50% at 50% 50%,rgba(30,139,255,.20) 0%,rgba(30,139,255,.07) 46%,rgba(30,139,255,0) 72%)}
-.hero.v5 .hero-refl{position:absolute;left:50%;top:516px;transform:translateX(-50%);width:290px;height:46px;z-index:1;pointer-events:none;filter:blur(3px);
+.hero.v5 .hero-refl{position:absolute;left:50%;top:498px;transform:translateX(-50%);width:290px;height:46px;z-index:1;pointer-events:none;filter:blur(3px);
   background:linear-gradient(180deg,rgba(146,186,255,.11) 0%,rgba(146,186,255,.03) 42%,rgba(146,186,255,0) 78%)}
-.hero.v5 .hero3d{position:absolute;left:0;top:266px;width:100%;height:374px;display:block;z-index:2;background:transparent;opacity:0;transition:opacity .45s linear;pointer-events:none}
+.hero.v5 .hero3d{position:absolute;left:0;top:248px;width:100%;height:374px;display:block;z-index:2;background:transparent;opacity:0;transition:opacity .45s linear,top .5s ease,height .5s ease;pointer-events:none}
+
 .hero3d-on .hero.v5 .hero3d{opacity:1}
 .hero3d-on .hero.v5 .hero-photo{opacity:0;transition:opacity .45s linear}
-.hero.v5 .hero-photo{position:absolute;left:50%;top:266px;width:169%;max-width:none;margin:0;z-index:1;
+.hero.v5 .hero-photo{position:absolute;left:50%;top:248px;width:169%;max-width:none;margin:0;z-index:1;
   transform:translateX(-50%);pointer-events:none}
 .hero.v5 .hero-photo img{display:block;width:100%;height:auto;max-width:none}
 .hero.v5 .hero-stage::after{display:none}
@@ -822,9 +828,9 @@ body{overflow-x:clip}
   background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 26%,#fff 50%,rgba(255,255,255,.45) 74%,rgba(255,255,255,0) 100%);
   filter:blur(.7px);mix-blend-mode:screen;box-shadow:0 0 20px 2px rgba(140,195,255,.55)}
 
-.hero.v5 .vf-type{position:absolute;left:0;right:0;top:86px;padding:0 24px;z-index:4;max-width:none}
-.hero.v5 .hero-swap{position:absolute;left:0;right:0;top:96px;padding:0 24px;z-index:5;opacity:0;pointer-events:none}
-.hero.v5 .hero-swap span{display:block;font-family:'Tajawal',sans-serif;font-weight:900;font-size:clamp(25px,6.9vw,33px);line-height:1.16;color:#fff;text-align:right}
+.hero.v5 .vf-type{position:absolute;left:0;right:0;top:158px;padding:0 24px;z-index:4;max-width:none}
+.hero.v5 .hero-swap{position:absolute;left:0;right:0;top:176px;padding:0 24px;z-index:5;opacity:0;pointer-events:none}
+.hero.v5 .hero-swap span{display:block;font-family:'Tajawal',sans-serif;font-weight:900;font-size:clamp(25px,6.9vw,33px);line-height:1.16;color:var(--blue);text-align:right}
 .hero.v5 h1{font-size:34px;line-height:1.06;font-weight:900;letter-spacing:0}
 .hero.v5 h1 span{opacity:1!important;transform:none!important;animation:none!important}
 .hero.v5 h1 .blue{color:var(--blue)}
@@ -933,7 +939,7 @@ body{overflow-x:clip}
 .vf-bar .pill-outline{background:transparent;color:#EAF2FF;border:1px solid rgba(160,195,245,.45)}
 .vf-bar .pill-solid:hover{background:#3B9BFF}
 .vf-bar .pill-outline:hover{border-color:rgba(160,195,245,.8)}
-.vf-bar{position:absolute;left:0;right:0;top:596px;z-index:6;display:flex;flex-direction:column;
+.vf-bar{position:absolute;left:0;right:0;top:578px;z-index:6;display:flex;flex-direction:column;
   align-items:flex-start;gap:9px;padding:0 24px}
 .vf-bar .btn-blue:not(.hl-btn){width:auto!important;min-width:200px;height:48px;border-radius:3px;padding:0 15px 0 13px;
   font-size:13px;font-weight:700;justify-content:space-between;gap:16px;box-shadow:none;background:var(--blue);background-image:none}
@@ -1028,7 +1034,14 @@ body{overflow-x:clip}
       <a class="btn pill pill-outline" href="#services">اكتشف خدماتنا</a>
     </div>
     <div class="container hero-foot"><div class="scroll-cue"><span class="mouse"></span><span>انزل</span></div></div>
-  </section></div>
+  </section>
+  <section class="scene sc-ppf" data-scene="ppf">
+    <div class="sc-inner"><h2>خلي الخدوش برا حساباتك</h2><p>فيلم حماية شفاف على الدهان، بيستقبل الخدوش والرمي بدل ما الدهان يستقبلها.</p></div>
+  </section>
+  <section class="scene sc-thermal" data-scene="thermal">
+    <div class="sc-inner"><h2>راحة أكتر.. وحرارة أقل</h2><p>عزل حراري على الإزاز بيقلل حرارة الكابينة وبيحمي الفرش من الشمس.</p></div>
+  </section>
+  </div>
 
   <section class="pad" id="ppf">
     <div class="container">

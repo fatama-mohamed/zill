@@ -776,6 +776,46 @@ body{overflow-x:clip}
 #services .sec-head{margin-bottom:18px}
 .why-card{padding:16px 10px}
 .why-card h3{font-size:13px}
+/* ---------- F: closing CTA as band + photo ---------- */
+.cta-panel{display:grid;grid-template-columns:1fr;background:#070f1c;min-height:0}
+.cta-panel>img{display:none}
+.cta-panel::after{display:none}
+.cta-body{padding:22px 20px 20px;max-width:none;text-align:right}
+.cta-body h2{font-size:clamp(1.55rem,6.4vw,2.3rem);line-height:1.14;text-transform:none;letter-spacing:0;font-weight:900}
+.cta-body p{margin-top:9px;white-space:normal;font-size:.86rem;line-height:1.6;max-width:none;color:#9fadc2}
+.cta-media{position:relative;height:190px;overflow:hidden;border-top:1px solid var(--line);margin:0}
+.cta-media img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;filter:brightness(.88) saturate(.55) contrast(1.06)}
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 26px;margin-top:16px;border-radius:999px;background:#1E8BFF;color:#fff;border:1px solid #1E8BFF;font-weight:700;font-size:15px;text-decoration:none}
+.cta-btn:hover{background:#3B9BFF}
+@media (min-width:760px){
+  .cta-panel{grid-template-columns:1.05fr 1fr}
+  .cta-body{padding:38px 34px;align-self:center}
+  .cta-media{height:auto;min-height:300px;border-top:0;border-inline-start:1px solid var(--line)}
+}
+/* ---------- F: compact footer ---------- */
+.footer{padding:26px 0 22px;margin-top:36px}
+.foot-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}
+.foot-links a{color:#9aa8bb}
+.foot-links a:hover{color:#6ea8ff}
+.foot-about{margin:8px 0 14px;font-size:12px;line-height:1.6;color:#7b8798;max-width:46ch}
+.foot-bottom{margin-top:12px;padding-top:14px;font-size:11px;gap:8px}
+.foot-grid,.foot-col,.foot-contact{display:none}
+/* ---------- F: technology, simple car + dots ---------- */
+.tech-glow,.tech-ring{display:none}
+.tech-car{overflow:visible!important;border-radius:14px;max-width:none}
+.tech-car img{transform:none!important;clip-path:none!important;-webkit-clip-path:none!important}
+.tech-stage{min-height:0;padding:18px 14px 40px;place-items:stretch}
+.tech-car img{width:100%;height:auto;display:block;border-radius:12px}
+.tech-badge{top:12px;left:14px;font-size:.9rem}
+.hotspot{width:26px;height:26px;animation:none}
+.hotspot.on{box-shadow:0 0 0 4px rgba(30,139,255,.2)}
+.tech-hint{bottom:10px;font-size:.62rem;letter-spacing:.06em;text-transform:none}
+/* ---------- F: technology figure ---------- */
+.tech-stage{background:#070f1c;padding:14px 14px 36px;min-height:0;overflow:hidden}
+.tech-fig{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#05090f;z-index:2}
+.tech-fig img{display:block;width:100%;height:auto;transform:none!important;clip-path:none!important;-webkit-clip-path:none!important;border-radius:0}
+.tech-stage::after,.tech-fig::after{display:none!important}
 .work-tile.ph{display:grid;place-items:center;gap:6px;background:#0a0f16;border:1px dashed #1f3a5c;cursor:default}
 .work-tile.ph .ph-ico{color:#2f6fbf;opacity:.8}
 .work-tile.ph .ph-ico svg{width:20px;height:20px}
@@ -1159,15 +1199,15 @@ body{overflow-x:clip}
         <div class="tech-stage" id="techStage">
           <div class="tech-badge">360<span>°</span></div>
           <div class="tech-glow"></div>
-          <div class="tech-car" id="techCar">
-            <img src="tech.webp" alt="عربية رياضية من الجنب مع مناطق الحماية" loading="lazy">
+          <figure class="tech-fig" id="techCar">
+            <img src="tech-blue.jpg" alt="عربية رياضية من الجنب مع مناطق الحماية" loading="lazy">
             <div class="tech-ring"></div>
             <button class="hotspot on" data-i="0" style="left:22%;top:30%" aria-label="الكبوت"><svg><use href="#i-hood"/></svg></button>
             <button class="hotspot" data-i="1" style="left:42%;top:28%" aria-label="المرايات"><svg><use href="#i-mirror"/></svg></button>
             <button class="hotspot" data-i="2" style="left:62%;top:48%" aria-label="الأبواب"><svg><use href="#i-door"/></svg></button>
             <button class="hotspot" data-i="3" style="left:96%;top:46%" aria-label="الإكصدامات"><svg><use href="#i-bumper"/></svg></button>
             <button class="hotspot" data-i="4" style="left:9%;top:41%" aria-label="الفوانيس"><svg><use href="#i-headlight"/></svg></button>
-          </div>
+          </figure>
           <div class="tech-hint"><svg><use href="#i-rotate"/></svg> اسحب للدوران</div>
           <button class="tech-reset" id="techReset" type="button" hidden>إرجاع الزاوية</button>
         </div>
@@ -1259,12 +1299,12 @@ body{overflow-x:clip}
   <section class="pad" id="contact">
     <div class="container">
       <div class="cta-panel reveal">
-        <img src="cta.jpg" alt="ضهر عربية رياضية غامقة بفوانيس منورة" loading="lazy">
         <div class="cta-body">
-          <h2>احمي<br>اللي بتحبه <span class="grad-blue">وعربيتك.</span></h2>
+          <h2>احمي اللي بتحبه.<br><span class="grad-blue">وعربيتك معاهم.</span></h2>
           <p>إدّي عربيتك الحماية اللي تستاهلها.</p>
-          <a class="btn btn-blue hl-btn" href="#contact"><span class="hl-glass"><i class="hl-beam"></i><i class="hl-spec"></i><i class="hl-led"></i></span><span class="hl-proj"><i></i></span><span class="hl-side"></span><span class="hl-in"><svg width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg><span class="hl-txt">احجز ميعادك</span></span></a>
+          <a class="btn pill pill-solid cta-btn" href="#contact">احجز ميعادك</a>
         </div>
+        <figure class="cta-media"><img src="cta.jpg" alt="ضهر عربية رياضية غامقة بإضاءة زرقا" loading="lazy"></figure>
       </div>
       <div class="contact-row reveal">
         <div class="c-item"><span class="c-k">تليفون</span><span class="c-v">أضف رقم</span></div>
@@ -1277,34 +1317,16 @@ body{overflow-x:clip}
 
 <footer class="footer">
   <div class="container">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="#home">ZILL<span>.</span></a>
-        <p class="foot-about">فيلم حماية الطلاء، نانو سيراميك، عزل حراري، تغليف وتلميع فاخر.</p>
-      </div>
-      <div class="foot-col">
-        <h4>خدماتنا</h4>
-        <a href="#services">فيلم حماية الطلاء</a>
-        <a href="#services">نانو سيراميك</a>
-        <a href="#services">العزل الحراري</a>
-        <a href="#services">تغليف العربيات</a>
-        <a href="#services">تلميع فاخر</a>
-      </div>
-      <div class="foot-col">
-        <h4>الشركة</h4>
-        <a href="#about">من نحن</a>
-        <a href="#work">أعمالنا</a>
+    <div class="foot-top">
+      <a class="brand" href="#home">ZILL<span>.</span></a>
+      <nav class="foot-links">
+        <a href="#services">خدماتنا</a>
         <a href="#technology">التكنولوجيا</a>
-        <a href="#contact">تواصل معنا</a>
-      </div>
-      <div class="foot-col foot-contact">
-        <h4>تواصل معنا</h4>
-        <div><span class="k">تليفون</span><span class="v">أضف رقم</span></div>
-        <div><span class="k">واتساب</span><span class="v">أضف رقم</span></div>
-        <div><span class="k">إيميل</span><span class="v">أضف عنوان</span></div>
-        <div><span class="k">الاستوديو</span><span class="v">أضف العنوان</span></div>
-      </div>
+        <a href="#work">أعمالنا</a>
+        <a href="#contact">تواصل</a>
+      </nav>
     </div>
+    <p class="foot-about">فيلم حماية الطلاء، نانو سيراميك، عزل حراري، تغليف وتلميع فاخر.</p>
     <div class="foot-bottom">
       <span>© 2026 ZILL. كل الحقوق محفوظة.</span>
       <span class="credit">Ferrari 458 Italia 3D model by vicent091036 · CC BY 4.0</span>

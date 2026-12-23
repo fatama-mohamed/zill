@@ -778,6 +778,9 @@ body{overflow-x:clip}
 .hero.v5 .hero-media{background:transparent}
 .hero.v5 .hero-stage{inset:0;background:var(--bg)}
 .hero.v5 .hero-stage::before{content:none}
+.hero.v5 .hero3d{position:absolute;left:0;top:236px;width:100%;height:374px;display:block;z-index:2;opacity:0;transition:opacity .45s linear;pointer-events:none}
+.hero3d-on .hero.v5 .hero3d{opacity:1}
+.hero3d-on .hero.v5 .hero-photo{opacity:0;transition:opacity .45s linear}
 .hero.v5 .hero-photo{position:absolute;left:50%;top:236px;width:169%;max-width:none;margin:0;z-index:1;
   transform:translateX(-50%);pointer-events:none}
 .hero.v5 .hero-photo img{display:block;width:100%;height:auto;max-width:none}
@@ -980,6 +983,7 @@ body{overflow-x:clip}
   <section class="hero v5" id="home">
     <div class="hero-media">
       <div class="hero-stage"></div>
+      <canvas class="hero3d" id="hero3d" data-model="car.glb" aria-hidden="true"></canvas>
       <figure class="hero-photo"><img src="hero-graded-close.jpg" alt="عربية رياضية سودا في جراج خرساني بإضاءة زرقا"></figure>
     </div>
     <div class="hero-veil"></div>
@@ -1598,5 +1602,6 @@ body{overflow-x:clip}
 })();
 </script>
 
+<script src="hero3d.bundle.js" defer></script>
 </body>
 </html>

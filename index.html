@@ -778,10 +778,10 @@ body{overflow-x:clip}
 
 .hero-track{position:relative}
 .scene{position:relative;z-index:6;height:100svh;pointer-events:none}
-.scene .sc-inner{position:sticky;top:calc(100svh - 300px);padding:0 24px;max-width:340px}
+.scene .sc-inner{position:absolute;left:0;right:0;top:112px;padding:0 24px;max-width:340px;opacity:0;will-change:opacity}
 .scene h2{margin:0 0 10px;font-family:'Tajawal',sans-serif;font-weight:900;font-size:clamp(24px,6.6vw,31px);line-height:1.14;color:#fff}
 .scene p{margin:0;font-size:13px;line-height:1.7;color:#93A3B8}
-.scene.sc-thermal .sc-inner{top:calc(100svh - 260px)}
+.scene.sc-thermal .sc-inner{top:112px}
 .hero.v5{position:sticky;top:0;height:100svh;min-height:100vh;min-height:100svh;background:linear-gradient(180deg,#080f1e 0%,#03060d 42%,#000 100%);overflow:hidden}
 .hero.v5 .hero-media{background:transparent}
 .hero.v5 .hero-stage{inset:0;background:var(--bg)}

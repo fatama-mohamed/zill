@@ -776,7 +776,7 @@ body{overflow-x:clip}
 .nav-inner{justify-content:space-between}
 .burger{margin-left:0;margin-right:0;order:2}
 
-.hero.v5{justify-content:flex-start;padding:0;min-height:100vh;min-height:100svh;background:var(--bg);overflow:hidden}
+.hero.v5{justify-content:flex-start;padding:0;min-height:100vh;min-height:100svh;background:linear-gradient(180deg,#080f1e 0%,#03060d 42%,#000 100%);overflow:hidden}
 .hero.v5 .hero-media{background:transparent}
 .hero.v5 .hero-stage{inset:0;background:var(--bg)}
 .hero.v5 .hero-stage::before{content:none}
@@ -790,7 +790,10 @@ body{overflow-x:clip}
 .h3l-txt{position:absolute;left:50px;top:-9px;font-family:'Tajawal',sans-serif;font-weight:500;font-size:11.5px;line-height:1.2;color:#cfe3ff;white-space:nowrap;letter-spacing:0}
 .h3l.lft .h3l-line{transform:rotate(180deg)}
 .h3l.lft .h3l-txt{left:auto;right:50px;text-align:left}
-.hero.v5 .hero-ring{position:absolute;left:11%;right:11%;top:492px;height:30px;border:1px solid rgba(150,190,255,.32);border-radius:50%;z-index:1;pointer-events:none}
+.hero.v5 .hero-glow{position:absolute;left:50%;top:236px;transform:translateX(-50%);width:330px;height:340px;z-index:1;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(30,139,255,.20) 0%,rgba(30,139,255,.07) 46%,rgba(30,139,255,0) 72%)}
+.hero.v5 .hero-refl{position:absolute;left:50%;top:486px;transform:translateX(-50%);width:290px;height:46px;z-index:1;pointer-events:none;filter:blur(3px);
+  background:linear-gradient(180deg,rgba(146,186,255,.11) 0%,rgba(146,186,255,.03) 42%,rgba(146,186,255,0) 78%)}
 .hero.v5 .hero3d{position:absolute;left:0;top:236px;width:100%;height:374px;display:block;z-index:2;background:transparent;opacity:0;transition:opacity .45s linear;pointer-events:none}
 .hero3d-on .hero.v5 .hero3d{opacity:1}
 .hero3d-on .hero.v5 .hero-photo{opacity:0;transition:opacity .45s linear}
@@ -822,7 +825,7 @@ body{overflow-x:clip}
 .hero.v5 h1{font-size:34px;line-height:1.06;font-weight:900;letter-spacing:0}
 .hero.v5 h1 span{opacity:1!important;transform:none!important;animation:none!important}
 .hero.v5 h1 .blue{color:var(--blue)}
-.hero.v5 .hero-sub{margin-top:10px;font-size:12.5px;line-height:1.55;color:#93A3B8;max-width:31ch;
+.hero.v5 .hero-sub{margin-top:10px;font-size:13px;line-height:1.6;color:#93A3B8;max-width:340px;
   opacity:1!important;animation:none!important;transform:none!important}
 
 .vf-cap{position:absolute;top:214px;right:24px;left:24px;z-index:5;display:flex;align-items:center;gap:9px;
@@ -1001,7 +1004,8 @@ body{overflow-x:clip}
   <section class="hero v5" id="home">
     <div class="hero-media">
       <div class="hero-stage"></div>
-      <div class="hero-ring" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-refl" aria-hidden="true"></div>
       <canvas class="hero3d" id="hero3d" data-model="car.glb" aria-hidden="true"></canvas>
       <figure class="hero-photo"><img src="hero-graded-close.jpg" alt="عربية رياضية سودا في جراج خرساني بإضاءة زرقا"></figure>
     </div>
@@ -1009,11 +1013,10 @@ body{overflow-x:clip}
 
     <div class="container vf-type">
       <h1><span>أكتر من مجرد تلميع...</span><span class="blue">دي حماية حقيقية لعربيتك!</span></h1>
-      <p class="hero-sub">احمي دهان عربيتك وخلي لمعانها يدوم.</p>
+      <p class="hero-sub">من حماية الدهان والعزل الحراري، للنانو سيراميك والتلميع — كل تفصيلة في عربيتك ليها عناية خاصة.</p>
     </div>
 
     <div class="hero-lift"></div>
-    <div class="vf-cap" aria-live="polite"><i></i><span class="vf-cap-i on">طلاء سيراميك</span><span class="vf-cap-i">عزل حراري</span><span class="vf-cap-i">الجنوط</span></div>
 
     <div class="vf-bar">
       <a class="btn pill pill-solid" href="#booking">احجز الآن</a>

@@ -1406,6 +1406,17 @@ body{overflow-x:clip}
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     reveals.forEach(function (el) { ro.observe(el); });
+    /* safety net: if the observer never fires, nothing may stay invisible */
+    setTimeout(function () {
+      var live = reveals.filter(function (el) { return el.classList.contains('in'); }).length;
+      if (!live) reveals.forEach(function (el) { el.classList.add('in'); });
+    }, 3000);
+    window.addEventListener('load', function () {
+      reveals.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in');
+      });
+    });
   } else {
     reveals.forEach(function (el) { el.classList.add('in'); });
   }

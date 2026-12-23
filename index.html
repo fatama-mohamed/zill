@@ -818,6 +818,11 @@ body{overflow-x:clip}
 .tech-fig{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#05090f;z-index:2}
 .tech-fig img{display:block;width:100%;height:auto;transform:none!important;clip-path:none!important;-webkit-clip-path:none!important;border-radius:0}
 .tech-stage::after,.tech-fig::after{display:none!important}
+.rev-empty{display:grid;justify-items:center;gap:8px;text-align:center;padding:34px 22px;border:1px dashed #1f3a5c;border-radius:16px;background:linear-gradient(180deg,rgba(14,22,38,.92),rgba(9,15,26,.92))}
+.rev-empty .rev-ico{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(30,139,255,.12);color:#3B9BFF;margin-bottom:2px}
+.rev-empty .rev-ico svg{width:20px;height:20px}
+.rev-empty h3{font-size:1.02rem;font-weight:800;color:#E6EFFA}
+.rev-empty p{font-size:.84rem;line-height:1.75;color:#8fa0b8;max-width:34ch}
 .work-tile.ph{display:grid;place-items:center;gap:6px;background:#0a0f16;border:1px dashed #1f3a5c;cursor:default}
 .work-tile.ph .ph-ico{color:#2f6fbf;opacity:.8}
 .work-tile.ph .ph-ico svg{width:20px;height:20px}
@@ -836,7 +841,7 @@ body{overflow-x:clip}
 .burger{margin-left:0;margin-right:0;order:2}
 
 .hero-track{position:relative}
-.scene{position:relative;z-index:6;height:150svh;pointer-events:none}
+.scene{position:relative;z-index:6;height:92svh;pointer-events:none}
 .sc-fixed{position:fixed;left:0;right:0;top:112px;z-index:7;pointer-events:none}
 .sc-item{position:absolute;left:0;right:0;top:0;padding:0 24px;max-width:340px;opacity:0;transition:opacity .3s linear}
 .sc-item.on{opacity:1}
@@ -1133,7 +1138,7 @@ body{overflow-x:clip}
     <div class="container">
       <div class="sec-head reveal">
         <h2>قبل وبعد<span class="bar"></span></h2>
-        <p class="sec-note">اسحب الخط يمين وشمال. الصور دي مؤقتة لحد ما تبعتلي صورتين لنفس العربية.</p>
+        <p class="sec-note">اسحب الخط يمين وشمال. الصور دي مؤقتة.</p>
       </div>
       <div class="ba-wrap reveal" id="baWrap">
         <img src="ba.jpg" alt="دهان لامع بعد الحماية">
@@ -1266,7 +1271,7 @@ body{overflow-x:clip}
       <div class="work-head">
         <div class="sec-head reveal" style="margin-bottom:0">
           <h2>أعمالنا<span class="bar"></span></h2>
-          <p class="sec-note">الصور تحت مؤقتة. محتاجين منك ٣ صور لعربيات شغّلت عليها بنفسك.</p>
+          <p class="sec-note">الصور تحت مؤقتة. صور حقيقية من شغل الاستوديو هتتحل هنا.</p>
         </div>
       </div>
       <div class="work-grid" id="workGrid">
@@ -1298,11 +1303,25 @@ body{overflow-x:clip}
     </div>
   </section>
 
+  <section class="pad-sm" id="reviews">
+    <div class="container">
+      <div class="sec-head reveal">
+        <h2>آراء العملاء<span class="bar"></span></h2>
+        <p class="sec-note">المكان ده محجوز لآراء عملاء حقيقيين.</p>
+      </div>
+      <div class="rev-empty reveal">
+        <span class="rev-ico"><svg><use href="#i-sparkle"/></svg></span>
+        <h3>لسه مفيش آراء منشورة</h3>
+        <p>أول ما ييجي رأي موثّق من عميل، هينشر هنا زي ما هو. مفيش آراء متألفة على الصفحة دي.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="pad" id="contact">
     <div class="container">
       <div class="cta-panel reveal">
         <div class="cta-body">
-          <h2>احمي اللي بتحبه.<br><span class="grad-blue">وعربيتك معاهم.</span></h2>
+          <h2>احمي اللي بتحبه.<br><span class="grad-blue">وعربيتك كمان.</span></h2>
           <p>إدّي عربيتك الحماية اللي تستاهلها.</p>
           <a class="btn pill pill-solid cta-btn" href="#contact">احجز ميعادك</a>
           <a class="btn pill cta-btn cta-btn-2" href="#work">شوف أعمالنا</a>

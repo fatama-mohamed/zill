@@ -791,7 +791,7 @@ body{overflow-x:clip}
 /* car 2 has red tail lights: rotate hue so the only accent stays blue */
 .hero.v5 .car-2 .car-gloss{filter:brightness(1.32) contrast(1.4) saturate(.05)}
 .hero.v5 .car-2 .car-matte{filter:brightness(1.0) saturate(.08) contrast(1.02)}
-.hero.v5 .car-sweep{position:absolute;top:18%;height:64%;width:7px;pointer-events:none;opacity:0;
+.hero.v5 .car-sweep{position:absolute;top:27%;height:50%;width:6px;pointer-events:none;opacity:0;
   background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 26%,#fff 50%,rgba(255,255,255,.45) 74%,rgba(255,255,255,0) 100%);
   filter:blur(.7px);mix-blend-mode:screen;box-shadow:0 0 20px 2px rgba(140,195,255,.55)}
 
@@ -812,51 +812,77 @@ body{overflow-x:clip}
   filter:blur(12px);mix-blend-mode:screen;transform:translateX(-50%)}
 
 
-/* primary CTA: headlight that ignites */
-.hl-btn{position:relative;display:inline-flex!important;align-items:center!important;justify-content:space-between!important;
-  height:56px!important;min-width:0!important;width:auto!important;padding:0 9px!important;gap:0!important;
-  border:1px solid rgba(150,185,230,.17)!important;border-radius:9px!important;overflow:visible!important;
-  background:linear-gradient(180deg,#0C1524 0%,#060A12 55%,#0A1322 100%)!important;background-image:linear-gradient(180deg,#0C1524 0%,#060A12 55%,#0A1322 100%)!important;
-  box-shadow:inset 0 1px 0 rgba(190,215,255,.10),inset 0 -1px 0 rgba(0,0,0,.75)!important;
+/* primary CTA: one hollow headlight lens — thin chrome rim, deep dark cavity, light inside */
+.hl-btn{position:relative;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  height:78px!important;min-width:0!important;width:auto!important;padding:3px 18px!important;gap:12px!important;
+  border:0!important;border-radius:999px!important;overflow:visible!important;
+  background:linear-gradient(180deg,#CBD7E7 0%,#94A0B0 14%,#525C6A 50%,#77828F 85%,#AFBAC9 100%)!important;
+  background-image:linear-gradient(180deg,#CBD7E7 0%,#94A0B0 14%,#525C6A 50%,#77828F 85%,#AFBAC9 100%)!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.9),0 18px 34px -26px rgba(0,0,0,.98)!important;
   -webkit-tap-highlight-color:transparent;color:#fff!important}
-.hl-lens{position:absolute;inset:2px;border-radius:7px;overflow:hidden;pointer-events:none;
-  background:radial-gradient(120% 90% at 50% 0%,#13253C 0%,#0A1524 42%,#050A12 78%,#0B1626 100%);
-  clip-path:polygon(3% 0,97% 0,100% 24%,100% 76%,97% 100%,3% 100%,0 76%,0 24%)}
-.hl-led{position:absolute;top:5px;left:13px;right:13px;height:2px;border-radius:1px;
-  background:linear-gradient(90deg,rgba(30,139,255,0) 0%,#BFE0FF 16%,#EAF5FF 50%,#BFE0FF 84%,rgba(30,139,255,0) 100%);
-  box-shadow:0 0 7px rgba(96,175,255,.55);opacity:.12;animation:hlLed 12s ease-in-out infinite}
-.hl-spec{position:absolute;top:3px;bottom:3px;left:10%;right:10%;
-  background:linear-gradient(102deg,rgba(255,255,255,0) 26%,rgba(255,255,255,.075) 43%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.05) 58%,rgba(255,255,255,0) 74%)}
-.hl-lens::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;
-  background:radial-gradient(72% 130% at 50% -6%,rgba(150,200,255,.42) 0%,rgba(46,150,255,.16) 48%,rgba(30,139,255,0) 76%);
-  animation:hlBloom 12s ease-in-out infinite}
-.hl-in{position:relative;z-index:2;display:inline-flex!important;align-items:center!important;gap:16px!important;
-  height:36px;padding:0 12px;border-radius:5px;
-  background:linear-gradient(180deg,rgba(3,7,13,.50) 0%,rgba(3,6,11,.74) 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.hl-txt{font-size:14px!important;font-weight:500!important;letter-spacing:0!important;color:#fff!important;
-  text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:nowrap}
-.hl-btn svg{flex:none;opacity:.95;margin:0}
-.hl-eye{position:relative;flex:none;width:17px;height:17px;border-radius:50%;margin:0 4px 0 2px;
-  background:#04070C;border:1px solid rgba(150,185,230,.20);
-  box-shadow:inset 0 1px 3px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.5)}
-.hl-eye::before{content:"";position:absolute;inset:3px;border-radius:50%;opacity:.10;
-  background:radial-gradient(circle at 50% 50%,#F4FAFF 0%,#A6D4FF 34%,#2E96FF 58%,rgba(20,70,140,.35) 78%,rgba(10,20,35,0) 100%);
+.hl-glass{position:absolute;inset:3px;border-radius:999px;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(120% 120% at 8% -10%,rgba(150,190,245,.20) 0%,rgba(150,190,245,0) 52%),
+    linear-gradient(180deg,#828FA6 0px,#5C6A86 5px,#2C3C58 15px,#162236 40%,#0B1524 76%,#060C16 100%);
+  box-shadow:inset 0 4px 7px rgba(0,0,0,.42),inset 0 -6px 15px rgba(0,0,0,.82),
+    inset 0 0 0 1px rgba(0,0,0,.85),inset 0 0 26px rgba(4,9,16,.55)}
+.hl-glass::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(122% 175% at 50% 46%,rgba(0,0,0,0) 62%,rgba(0,0,0,.42) 100%)}
+.hl-glass::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,rgba(30,139,255,.10) 0%,rgba(30,139,255,0) 26%),
+             radial-gradient(42% 105% at 90% 52%,rgba(30,139,255,.22) 0%,rgba(30,139,255,0) 64%);
+  animation:hlWash 12s ease-in-out infinite}
+.hl-beam{position:absolute;top:15px;left:14%;right:14%;height:32px;opacity:0;
+  background:linear-gradient(180deg,rgba(196,226,255,.30) 0%,rgba(87,175,255,.12) 42%,rgba(30,139,255,0) 100%);
+  filter:blur(7px);mix-blend-mode:screen;animation:hlBloom 12s ease-in-out infinite}
+.hl-spec{position:absolute;top:6px;bottom:6px;left:12%;right:12%;opacity:.5;
+  background:linear-gradient(101deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.05) 45%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.03) 58%,rgba(255,255,255,0) 72%)}
+.hl-led{position:absolute;top:16px;left:15%;right:15%;height:3px;border-radius:2px;opacity:.10;
+  background:linear-gradient(90deg,rgba(30,139,255,0) 0%,rgba(87,175,255,.90) 11%,#F4FBFF 50%,rgba(87,175,255,.90) 89%,rgba(30,139,255,0) 100%);
+  box-shadow:0 0 8px rgba(30,139,255,1),0 0 18px rgba(30,139,255,.60),0 0 34px rgba(30,139,255,.30);
+  animation:hlLed 12s ease-in-out infinite}
+.hl-proj{position:relative;z-index:2;flex:none;width:38px;height:38px;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,#02060C 0 40%,#131D2B 66%,#03070E 100%);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.98),inset 0 0 0 1px rgba(0,0,0,.9),0 1px 0 rgba(140,180,235,.20)}
+.hl-proj i{position:absolute;inset:7px;border-radius:50%;opacity:.10;
+  background:radial-gradient(circle at 50% 48%,#FFFFFF 0 14%,#DDEFFF 28%,#57AFFF 50%,#1E8BFF 72%,rgba(30,139,255,.18) 88%,rgba(10,20,35,0) 100%);
+  box-shadow:0 0 8px rgba(30,139,255,.75),0 0 17px rgba(30,139,255,.32);
   animation:hlEye 12s ease-in-out infinite}
-@keyframes hlLed{0%,23%{opacity:.12}30%,69%{opacity:1}80%,100%{opacity:.12}}
+.hl-side{position:relative;z-index:2;flex:none;width:14px;height:14px;border-radius:50%;background:#02060C;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.98),inset 0 0 0 1px rgba(120,165,225,.28),0 1px 0 rgba(140,180,235,.16)}
+.hl-side::after{content:"";position:absolute;inset:2px;border-radius:50%;opacity:.08;
+  background:radial-gradient(circle,#FFFFFF 0 20%,#8CCBFF 46%,#1E8BFF 74%,rgba(30,139,255,0) 100%);
+  box-shadow:0 0 10px rgba(30,139,255,.85);animation:hlSide 12s ease-in-out infinite}
+.hl-in{position:relative;z-index:2;display:inline-flex!important;align-items:center!important;gap:16px!important;
+  height:44px;padding:0 10px 0 6px;border-radius:22px;background:none;box-shadow:none}
+.hl-txt{font-size:14px!important;font-weight:500!important;letter-spacing:0!important;color:#fff!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(30,139,255,.30);white-space:nowrap}
+.hl-btn svg{flex:none;opacity:.95;margin:0}
+@keyframes hlLed{0%,23%{opacity:.10}30%,69%{opacity:1}80%,100%{opacity:.10}}
 @keyframes hlEye{0%,26%{opacity:.10;transform:scale(.82)}33%,69%{opacity:1;transform:scale(1)}80%,100%{opacity:.10;transform:scale(.82)}}
-@keyframes hlBloom{0%,25%{opacity:0}34%,69%{opacity:.85}82%,100%{opacity:0}}
+@keyframes hlSide{0%,28%{opacity:.08}34%,69%{opacity:.85}80%,100%{opacity:.08}}
+@keyframes hlBloom{0%,25%{opacity:0}34%,69%{opacity:.95}82%,100%{opacity:0}}
+@keyframes hlWash{0%,25%{opacity:0}34%,69%{opacity:.9}82%,100%{opacity:0}}
 @keyframes hlHalo{0%,25%{opacity:0}34%,69%{opacity:1}82%,100%{opacity:0}}
-.hl-btn::after{content:"";position:absolute;inset:-2px;border-radius:11px;pointer-events:none;opacity:0;
-  box-shadow:0 0 20px -6px rgba(60,150,255,.55);animation:hlHalo 12s ease-in-out infinite}
+.hl-btn::after{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;opacity:0;
+  box-shadow:0 0 26px -2px rgba(30,139,255,.80),0 0 48px -14px rgba(30,139,255,.46);animation:hlHalo 12s ease-in-out infinite}
 .hl-btn:hover{transform:none!important;filter:none!important}
-.hl-btn:hover .hl-in{background:linear-gradient(180deg,rgba(3,7,13,.42) 0%,rgba(3,6,11,.66) 100%)}
 .hl-btn:active{transform:translateY(1px)!important}
-.hl-btn:active .hl-led{opacity:1!important;animation:none!important;box-shadow:0 0 12px rgba(150,205,255,.9)}
-.hl-btn:active .hl-eye::before{opacity:1!important;animation:none!important;transform:scale(1.12)}
-.hl-btn:active .hl-lens::after{opacity:1!important;animation:none!important}
+.hl-btn:active .hl-led{opacity:1!important;animation:none!important}
+.hl-btn:active .hl-proj i{opacity:1!important;animation:none!important;transform:scale(1.12)}
+.hl-btn:active .hl-side::after{opacity:1!important;animation:none!important}
+.hl-btn:active .hl-beam{opacity:1!important;animation:none!important}
 .hl-btn:active::after{opacity:1!important;animation:none!important}
-.hl-btn:focus-visible{outline:2px solid rgba(95,180,255,.85);outline-offset:3px}
+.hl-btn:focus-visible{outline:2px solid rgba(95,180,255,.85);outline-offset:4px}
+
+/* hero: lift the ground behind the car so the black car separates from the page */
+.hero.v5 .hero-lift{position:absolute;left:0;right:0;top:242px;height:258px;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(58% 74% at 50% 52%,rgba(152,170,202,.20) 0%,rgba(118,138,172,.085) 44%,rgba(90,110,145,.025) 68%,rgba(0,0,0,0) 82%),
+    radial-gradient(64% 26% at 50% 90%,rgba(190,205,230,.11) 0%,rgba(120,140,175,.035) 48%,rgba(0,0,0,0) 80%)}
+.hero.v5 .car-matte,.hero.v5 .car-gloss{mix-blend-mode:screen}
+.hero.v5 .hero-lift::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:20%;
+  background:radial-gradient(50% 100% at 50% 50%,rgba(0,0,0,.62) 0%,rgba(0,0,0,.24) 48%,rgba(0,0,0,0) 80%);filter:blur(7px)}
 
 /* card motion */
 @keyframes zkb{from{scale:1}to{scale:1.05}}
@@ -871,8 +897,9 @@ body{overflow-x:clip}
 @media (prefers-reduced-motion: reduce){
   .work-tile img,.svc-media img{animation:none!important}
   .hl-led{animation:none!important;opacity:.9}
-  .hl-eye::before{animation:none!important;opacity:.85;transform:none}
-  .hl-lens::after{animation:none!important;opacity:.45}
+  .hl-proj i{animation:none!important;opacity:.85;transform:none}
+  .hl-side::after{animation:none!important;opacity:.7}
+  .hl-beam{animation:none!important;opacity:.45}
   .hl-btn::after{animation:none!important;opacity:.7}
   .work-tile,.svc-card{transition:none!important}
 }
@@ -971,10 +998,11 @@ body{overflow-x:clip}
       <p class="hero-sub">حماية متقدمة تحافظ على لمعان عربيتك زي أول يوم.</p>
     </div>
 
+    <div class="hero-lift"></div>
     <div class="vf-cap" aria-live="polite"><i></i><span class="vf-cap-i on">طلاء سيراميك</span><span class="vf-cap-i">عزل حراري</span><span class="vf-cap-i">الجنوط</span></div>
 
     <div class="vf-bar">
-      <a class="btn btn-blue hl-btn" href="#services"><span class="hl-lens"><i class="hl-led"></i><i class="hl-spec"></i></span><span class="hl-in"><svg width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg><span class="hl-txt">اكتشف خدماتنا</span></span><i class="hl-eye"></i></a>
+      <a class="btn btn-blue hl-btn" href="#services"><span class="hl-glass"><i class="hl-beam"></i><i class="hl-spec"></i><i class="hl-led"></i></span><span class="hl-proj"><i></i></span><span class="hl-side"></span><span class="hl-in"><svg width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg><span class="hl-txt">اكتشف خدماتنا</span></span></a>
     </div>
     <div class="container hero-foot"><div class="scroll-cue"><span class="mouse"></span><span>انزل</span></div></div>
   </section>
@@ -1210,7 +1238,7 @@ body{overflow-x:clip}
         <div class="cta-body">
           <h2>احمي<br>اللي بتحبه <span class="grad-blue">وعربيتك.</span></h2>
           <p>ادي عربيتك الحماية اللي تستاهلها.</p>
-          <a class="btn btn-blue hl-btn" href="#contact"><span class="hl-lens"><i class="hl-led"></i><i class="hl-spec"></i></span><span class="hl-in"><svg width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg><span class="hl-txt">احجز ميعادك</span></span><i class="hl-eye"></i></a>
+          <a class="btn btn-blue hl-btn" href="#contact"><span class="hl-glass"><i class="hl-beam"></i><i class="hl-spec"></i><i class="hl-led"></i></span><span class="hl-proj"><i></i></span><span class="hl-side"></span><span class="hl-in"><svg width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg><span class="hl-txt">احجز ميعادك</span></span></a>
         </div>
       </div>
       <div class="contact-row reveal">
@@ -1546,13 +1574,13 @@ body{overflow-x:clip}
       var a=Math.max(0,P-2), b=P;
       var m='linear-gradient(270deg,#000 0%,#000 '+a.toFixed(1)+'%,rgba(0,0,0,0) '+b.toFixed(1)+'%,rgba(0,0,0,0) 100%)';
       wrap.style.webkitMaskImage=m; wrap.style.maskImage=m;
-      var bx=100-P;
+      var bx=90-P*0.75;
       sw.style.left=bx.toFixed(2)+'%';
       sw.style.transform='translateX(-50%)';
-      sw.style.opacity=(P<=0?0:(P>=112?0:Math.min(0.95,(P/7),(112-P)/9))).toFixed(3);
+      sw.style.opacity=(P<=0?0:(P>=112?0:Math.min(0.9,(P/11),(112-P)/13))).toFixed(3);
 
       var g=el.querySelector('.car-glow');
-      if(g){ g.style.left=bx.toFixed(2)+'%'; g.style.opacity=(P<=0?0:(P>=112?0:Math.min(0.55,(P/12),(112-P)/14))).toFixed(3); }
+      if(g){ g.style.left=(bx+6).toFixed(2)+'%'; g.style.opacity=(P<=0?0:(P>=112?0:Math.min(0.55,(P/12),(112-P)/14))).toFixed(3); }
     }
   };
   var capIdx=-1;

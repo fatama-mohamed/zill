@@ -983,6 +983,9 @@ body{overflow-x:clip}
 .hero.v5 .car-matte,.hero.v5 .car-gloss{mix-blend-mode:normal}
 .hero.v5 .hero-lift{display:none}
 
+
+/* ---------- G2: hide contact placeholder cards until real details exist ---------- */
+#contact .contact-row{display:none!important}
 /* card motion */
 @keyframes zkb{from{scale:1}to{scale:1.05}}
 @keyframes zkb2{from{scale:1.05}to{scale:1}}
@@ -1017,6 +1020,15 @@ body{overflow-x:clip}
 .hero.v5 .hero-foot{bottom:26px;padding:0 24px;display:flex!important}
 .hero.v5 .hero-foot .cue{font-size:10px;letter-spacing:0}
 .hero.v5 .hero-foot .cue .mouse{width:16px;height:24px;border-radius:8px}
+@media (max-width:640px){
+  .hero.v5{min-height:0!important;height:800px}
+  .hero.v5 .hero-photo{top:290px!important}
+  .hero.v5 .hero3d{top:290px!important;height:348px!important}
+  .hero.v5 .hero-sub{color:#CBD8E8!important;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+  .hero.v5 .vf-bar{top:auto!important;bottom:58px!important}
+  .hero.v5 .hero-foot{bottom:18px!important}
+}
+
 </style>
 <noscript><style>
 .reveal{opacity:1!important;transform:none!important}
@@ -1308,12 +1320,12 @@ body{overflow-x:clip}
     <div class="container">
       <div class="sec-head reveal">
         <h2>آراء العملاء<span class="bar"></span></h2>
-        <p class="sec-note">المكان ده محجوز لآراء عملاء حقيقيين.</p>
+        <p class="sec-note">المساحة دي محجوزة لآراء عملاء حقيقيين.</p>
       </div>
       <div class="rev-empty reveal">
         <span class="rev-ico"><svg><use href="#i-sparkle"/></svg></span>
         <h3>لسه مفيش آراء منشورة</h3>
-        <p>أول ما ييجي رأي موثّق من عميل، هينشر هنا زي ما هو. مفيش آراء متألفة على الصفحة دي.</p>
+        <p>أول ما ييجي رأي حقيقي من عميل هيتنشر هنا.</p>
       </div>
     </div>
   </section>
@@ -1353,7 +1365,7 @@ body{overflow-x:clip}
     <div class="foot-bottom">
       <span>© 2026 ZILL. كل الحقوق محفوظة.</span>
       <span class="credit">Ferrari 458 Italia 3D model by vicent091036 · CC BY 4.0</span>
-      <span>الصور مؤقتة، وبيانات التواصل موضوعة مؤقتًا.</span>
+      <span>الصور مؤقتة.</span>
     </div>
   </div>
 </footer>

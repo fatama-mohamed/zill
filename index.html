@@ -294,13 +294,12 @@ section{position:relative}
 /* ---------- before / after ---------- */
 .ba-wrap{
   position:relative;border-radius:var(--r-lg);overflow:hidden;
-  height:clamp(300px,45vw,520px);
+  height:clamp(300px,45vw,520px);background:#000;
   border:1px solid var(--line);box-shadow:var(--shadow);
   cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;
 }
-.ba-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.ba-before{position:absolute;inset:0;clip-path:inset(0 50% 0 0);will-change:clip-path}
-.ba-before img{filter:grayscale(.5) brightness(.92) contrast(1.06) saturate(.6)}
+.ba-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.ba-top{position:absolute;inset:0;clip-path:inset(0 50% 0 0);will-change:clip-path}
 .ba-line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:rgba(255,255,255,.55);transform:translateX(-1px);pointer-events:none;box-shadow:0 0 18px rgba(0,0,0,.6)}
 .ba-handle{
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
@@ -1153,11 +1152,11 @@ body{overflow-x:clip}
     <div class="container">
       <div class="sec-head reveal">
         <h2>قبل وبعد<span class="bar"></span></h2>
-        <p class="sec-note">اسحب الخط يمين وشمال. الصور دي مؤقتة.</p>
+        <p class="sec-note">اسحب الخط يمين وشمال — نفس العربية قبل المعالجة وبعدها.</p>
       </div>
       <div class="ba-wrap reveal" id="baWrap">
-        <img src="ba.jpg" alt="دهان لامع بعد الحماية">
-        <div class="ba-before" id="baBefore"><img src="ba-before.jpg" alt="دهان فيه خدوش قبل الحماية"></div>
+        <img src="ba-before.jpg" alt="دهان مطفي من غير حماية">
+        <div class="ba-top" id="baTop"><img src="ba.jpg" alt="نفس العربية بعد الحماية واللمعان"></div>
         <div class="ba-line" id="baLine"></div>
         <div class="ba-handle"><svg><use href="#i-chev-l"/></svg><svg><use href="#i-chev-r"/></svg></div>
         <span class="ba-tag left">قبل</span>
@@ -1303,16 +1302,8 @@ body{overflow-x:clip}
           <figcaption>تغليف</figcaption>
         </figure>
         <figure class="work-tile">
-          <img src="work-front.jpg" alt="حماية مقدمة عربية سودا">
-          <figcaption>حماية المقدمة</figcaption>
-        </figure>
-        <figure class="work-tile">
-          <img src="work-polish.jpg" alt="تلميع عربية سودا">
-          <figcaption>تلميع</figcaption>
-        </figure>
-        <figure class="work-tile">
           <img src="work-gloss.jpg" alt="لمعة الدهان بعد الحماية">
-          <figcaption>لمعان قريب</figcaption>
+          <figcaption>تلميع</figcaption>
         </figure>
       </div>
     </div>
@@ -1432,7 +1423,7 @@ body{overflow-x:clip}
   /* ---------------- before / after ---------------- */
   var wrap = $('#baWrap');
   if (wrap) {
-    var before = $('#baBefore');
+    var before = $('#baTop');
     var line = $('#baLine');
     var handle = $('.ba-handle', wrap);
     var dragging = false;

@@ -1020,9 +1020,12 @@ body{overflow-x:clip}
 .hero.v5 .hero-foot{bottom:26px;padding:0 24px;display:flex!important}
 .hero.v5 .hero-foot .cue{font-size:10px;letter-spacing:0}
 .hero.v5 .hero-foot .cue .mouse{width:16px;height:24px;border-radius:8px}
+.hero.v5 .hero3d{opacity:0!important}
+html.story-on .hero.v5 .hero3d,body.story-on .hero.v5 .hero3d,.story-on .hero.v5 .hero3d{opacity:1!important}
+
 @media (max-width:640px){
   .hero.v5{min-height:0!important;height:800px}
-  .hero.v5 .hero-photo{top:290px!important}
+  .hero.v5 .hero-photo{top:276px!important;z-index:3!important;width:100%!important;height:auto!important;left:0!important;transform:none!important}
   .hero.v5 .hero3d{top:290px!important;height:348px!important}
   .hero.v5 .hero-sub{color:#CBD8E8!important;text-shadow:0 2px 10px rgba(0,0,0,.9)}
   .hero.v5 .vf-bar{top:auto!important;bottom:58px!important}
@@ -1104,7 +1107,7 @@ body{overflow-x:clip}
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-refl" aria-hidden="true"></div>
       <canvas class="hero3d" id="hero3d" data-model="car.glb" aria-hidden="true"></canvas>
-      <figure class="hero-photo"><img src="hero-graded-close.jpg" alt="عربية رياضية سودا في جراج خرساني بإضاءة زرقا"></figure>
+      <figure class="hero-photo"><img src="cta-car.jpg" alt="عربية رياضية سودا في جراج خرساني بإضاءة زرقا"></figure>
     </div>
     <div class="hero-veil"></div>
 
